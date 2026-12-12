@@ -1,7 +1,8 @@
 import React, { useState } from 'react'
 import theme_pattern from '../../assets/theme_pattern.svg'
 import { motion } from 'framer-motion'
-import { HiOutlineBuildingOffice2, HiOutlineSparkles } from 'react-icons/hi2'
+import { HiOutlineBuildingOffice2, HiOutlineBriefcase, HiOutlineSparkles } from 'react-icons/hi2'
+import experience_data from '../../assets/experience_data'
 
 const About = () => {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -179,12 +180,87 @@ const About = () => {
         </motion.div>
       </div>
 
+      {/* Experience */}
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="w-full max-w-4xl"
+      >
+        <div className="mb-10 flex flex-col items-center text-center">
+          <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-[#df8908]">
+            <HiOutlineBriefcase className="text-base" />
+            Career journey
+          </p>
+          <h2 className="text-3xl font-bold md:text-4xl">Experience</h2>
+          <p className="mt-3 max-w-xl text-gray-400">
+            One current role at Thriverged and three previous experiences across IT, QA, and full-stack development.
+          </p>
+        </div>
+
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={{ visible: { transition: { staggerChildren: 0.12 } }, hidden: {} }}
+          className="relative flex flex-col gap-6"
+        >
+          <span className="absolute left-[19px] top-3 hidden h-[calc(100%-24px)] w-px bg-gradient-to-b from-[#b415ff] via-[#df8908]/50 to-transparent md:block" aria-hidden />
+
+          {experience_data.map((job) => (
+            <motion.article
+              key={job.id}
+              variants={{
+                hidden: { opacity: 0, x: -24 },
+                visible: { opacity: 1, x: 0, transition: { duration: 0.45 } },
+              }}
+              className={`relative rounded-2xl border-2 p-5 md:pl-14 md:pr-6 md:py-6 ${
+                job.current
+                  ? 'border-[#b415ff]/50 bg-gradient-to-br from-[#1f1a28]/90 to-[#1a1a1a] shadow-[0_0_28px_rgba(180,21,255,0.12)]'
+                  : 'border-[#2d2d2d] bg-[#1a1a1a]'
+              }`}
+            >
+              <span
+                className={`absolute left-5 top-7 hidden h-3 w-3 rounded-full ring-4 ring-[#161513] md:block ${
+                  job.current ? 'bg-emerald-400' : 'bg-[#b415ff]'
+                }`}
+                aria-hidden
+              />
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <h3 className="text-xl font-bold text-white">{job.role}</h3>
+                  <p className="mt-1 text-base font-medium text-gray-300">{job.company}</p>
+                </div>
+                <span
+                  className={`w-fit rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${
+                    job.current
+                      ? 'border border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                      : 'border border-[#2d2d2d] bg-[#161513] text-gray-400'
+                  }`}
+                >
+                  {job.current ? 'Current' : job.period}
+                </span>
+              </div>
+              <ul className="mt-4 list-none space-y-2 text-sm leading-relaxed text-gray-400">
+                {job.highlights.map((line) => (
+                  <li key={line} className="flex gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-r from-[#df8908] to-[#b415ff]" />
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.article>
+          ))}
+        </motion.div>
+      </motion.div>
+
       {/* Achievements */}
       <div className="flex flex-col md:flex-row justify-around items-center w-full gap-10 mt-10">
         {[
           { number: '2+', text: 'YEARS OF EXPERIENCE' },
           { number: '9+', text: 'LIVE PROJECTS SHIPPED' },
-          { number: '1', text: 'CURRENT ROLE · THRIVERGED' },
+          { number: '4', text: 'CAREER ROLES (3 PREVIOUS)' },
         ].map((item, i) => (
           <motion.div
             key={i}
